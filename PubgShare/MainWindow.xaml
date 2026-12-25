@@ -1,0 +1,137 @@
+﻿<Window x:Class="PubgShare.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WeArTeam"
+        Height="740"
+        Width="520"
+        MinHeight="700"
+        MinWidth="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F8"
+        Foreground="#1B2430">
+    <Grid Margin="10,10,8,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <StackPanel>
+                <TextBlock x:Name="AppTitleText" Text="WeArTeam" FontSize="20" FontWeight="Bold" Foreground="#1B2430"/>
+                <TextBlock x:Name="SubtitleText" Text="듀얼 모니터 팀 화면 공유" Foreground="#5C6B7A" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#1B2430" CornerRadius="4" Padding="8,5">
+                <TextBlock Text="LAN 전용" Foreground="#F2A900" FontWeight="SemiBold" FontSize="12"/>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#D5DCE6" BorderThickness="1" CornerRadius="6" Padding="10">
+            <StackPanel>
+                <TextBlock Text="1. 내 설정" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="닉네임" Foreground="#5C6B7A" Margin="0,0,0,3"/>
+                        <TextBox x:Name="NicknameBox" MaxLength="16" LostFocus="NicknameBox_LostFocus" Padding="6,4"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="내 랜 주소" Foreground="#5C6B7A" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="LocalIpText" Text="확인 중..." FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="전송 품질" Foreground="#5C6B7A" Margin="0,8,0,2"/>
+                <DockPanel>
+                    <TextBlock x:Name="FpsLabel" DockPanel.Dock="Right" Width="58" Text="20 fps" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    <Slider x:Name="FpsSlider" Minimum="8" Maximum="24" Value="20" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="FpsSlider_ValueChanged"/>
+                </DockPanel>
+                <DockPanel Margin="0,4,0,0">
+                    <TextBlock x:Name="QualityLabel" DockPanel.Dock="Right" Width="58" Text="품질 60" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    <Slider x:Name="QualitySlider" Minimum="40" Maximum="80" Value="60" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="QualitySlider_ValueChanged"/>
+                </DockPanel>
+
+                <Border x:Name="PubgStatusBorder" Background="#F4F6F8" CornerRadius="4" Padding="8,6" Margin="0,10,0,0">
+                    <DockPanel>
+                        <Ellipse x:Name="PubgStatusDot" Width="8" Height="8" Fill="#9AA5B1" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PubgStatusText" Text="PUBG 감지 중..." Foreground="#1B2430" FontSize="12" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="BroadcastStatusBorder" Background="#E8F6ED" CornerRadius="4" Padding="8,6" Margin="0,8,0,0">
+                    <DockPanel>
+                        <Ellipse x:Name="BroadcastStatusDot" Width="8" Height="8" Fill="#22A05A" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="BroadcastStatusText" Text="내 화면 송출 중 · 팀원이 내 게임 화면을 볼 수 있습니다" Foreground="#1B2430" FontSize="12" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </Border>
+                <Grid x:Name="BroadcastButtonRow" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BroadcastButton" Grid.Column="0" Content="내 화면 송출 중지" Click="BroadcastButton_Click" Padding="8,6"/>
+                    <Button x:Name="CaptureTestButton" Grid.Column="2" Content="내 화면 송출 테스트" Click="CaptureTestButton_Click" Padding="8,6"/>
+                </Grid>
+                <TextBlock x:Name="BroadcastHint" Text="게임 중에는 Ctrl+Shift+S 로 송출을 켜고 끌 수 있습니다." Foreground="#5C6B7A" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="4" Background="#FFFFFF" BorderBrush="#D5DCE6" BorderThickness="1" CornerRadius="6" Padding="10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="2. 같은 랜에서 찾기" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                <UniformGrid DockPanel.Dock="Top" Columns="3" Margin="0,0,0,8">
+                    <Button x:Name="SearchButton" Content="찾기" Click="SearchButton_Click" Margin="0,0,4,0" Padding="8,6"/>
+                    <Button x:Name="ConnectButton" Content="연결해서 보기" Click="ConnectButton_Click" Background="#E8EDF2" Foreground="#1B2430" Margin="2,0" Padding="8,6"/>
+                    <Button x:Name="LeaveButton" Content="연결 종료" Click="LeaveButton_Click" Background="#E8EDF2" Foreground="#1B2430" Margin="4,0,0,0" Padding="8,6" IsEnabled="False"/>
+                </UniformGrid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                        <TextBlock DockPanel.Dock="Top" Text="검색된 플레이어" Foreground="#5C6B7A" Margin="0,0,0,3"/>
+                        <ListBox x:Name="PlayerList" SelectionMode="Extended">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="GameStatusDot" Width="8" Height="8" Fill="#9AA5B1" Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="{Binding StatusHint}"/>
+                                        <TextBlock Text="{Binding DisplayText}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding GameStatus}" Value="Ready">
+                                            <Setter TargetName="GameStatusDot" Property="Fill" Value="#22A05A"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding GameStatus}" Value="Unavailable">
+                                            <Setter TargetName="GameStatusDot" Property="Fill" Value="#D68C14"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                    <DockPanel Grid.Column="2">
+                        <TextBlock DockPanel.Dock="Top" Text="연결된 화면" Foreground="#5C6B7A" Margin="0,0,0,3"/>
+                        <ListBox x:Name="ConnectedList"/>
+                    </DockPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="6" Background="#FFFFFF" BorderBrush="#D5DCE6" BorderThickness="1" CornerRadius="6" Padding="8">
+            <TextBlock x:Name="StatusText" Text="같은 공유기나 랜선에 연결된 PC에서만 사용할 수 있습니다." TextWrapping="Wrap" Foreground="#1B2430" FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>

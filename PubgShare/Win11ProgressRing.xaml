@@ -1,0 +1,21 @@
+<UserControl x:Class="PubgShare.Win11ProgressRing"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="22"
+             Height="22"
+             IsHitTestVisible="False">
+    <Grid>
+        <Ellipse Stroke="#33FFFFFF" StrokeThickness="2.4"/>
+        <Ellipse x:Name="Indicator"
+                 Stroke="#60CDFF"
+                 StrokeThickness="2.4"
+                 StrokeStartLineCap="Round"
+                 StrokeEndLineCap="Round"
+                 StrokeDashArray="7 20"
+                 RenderTransformOrigin="0.5,0.5">
+            <Ellipse.RenderTransform>
+                <RotateTransform x:Name="SpinTransform"/>
+            </Ellipse.RenderTransform>
+        </Ellipse>
+    </Grid>
+</UserControl>
